@@ -1,0 +1,18 @@
+# experiment_metadata
+# timestamp=2026-09-17T03:59:36.371338
+# run_id=20260917_022541
+# dataset_version=2.0
+# model=deepseek-v4-flash
+# case_count=14
+# group_count=7
+# experiment_duration_seconds=5635.05
+# baseline_total_tokens=163168
+
+group,input_tokens,output_tokens,total_tokens,average_tokens_per_case,token_reduction_rate,task_success_rate,successful_cases,total_cases,duration_seconds
+G0,146434,16734,163168,11654.86,0.0000,0.6429,9,14,713.6
+G1,142280,14913,157193,11228.07,0.0366,0.6429,9,14,657.49
+G2,145022,16651,161673,11548.07,0.0092,0.6429,9,14,901.79
+G3,145433,15880,161313,11522.36,0.0114,0.6429,9,14,720.94
+G4,138119,16140,154259,11018.50,0.0546,0.7143,10,14,1270.81
+G5,135388,17243,152631,10902.21,0.0646,0.7143,10,14,672.08
+G6,134040,15922,149962,10711.57,0.0809,0.6429,9,14,696.76

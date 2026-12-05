@@ -1,0 +1,20 @@
+
+.molten-ambient{position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:0;opacity:.07}
+.molten-stage{position:relative;overflow:hidden;background:#f6d400;border-radius:16px;
+ min-height:146px;padding:20px 30px;color:#141412;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:space-between;gap:10px}
+.molten-brand{position:relative;z-index:1;display:flex;align-items:center;gap:20px}
+.brand-symbol{font:100px/1 MoltenDisplay,sans-serif;transform:translateY(8px);display:block}
+h1{margin:0;font:700 clamp(40px,5.7vw,76px)/.95 MoltenDisplay,sans-serif;letter-spacing:-.025em}
+.full-label{font:600 10px/1 'Segoe UI',sans-serif;letter-spacing:.08em;border:1px solid #141412;
+ padding:5px 7px;border-radius:20px;vertical-align:top;margin:7px 0 0 13px;display:inline-block}
+p{margin:12px 0 0;font:13px/1.5 'Microsoft YaHei',sans-serif;color:#544900}
+.molten-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.molten-presence{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;min-width:104px}
+.molten-orb{width:80px;height:80px;background:#141412;border-radius:50%}
+.molten-state{font:11px/1.5 'Microsoft YaHei',sans-serif;margin-top:8px;color:#544900}
+.orb-fallback{width:50px;height:50px;border:10px solid #141412;border-radius:50%}
+@media(max-width:600px){.molten-stage{padding:14px;min-height:126px}.brand-symbol{display:none}
+ .molten-brand{min-width:0}h1{font-size:clamp(30px,8vw,40px);white-space:nowrap}
+ .full-label{margin-left:5px;font-size:7px;padding:3px 4px}.molten-presence{min-width:54px}
+ .molten-orb{width:48px;height:48px}p{font-size:11px;max-width:20ch}.molten-state{font-size:9px}}

@@ -1,0 +1,14 @@
+Metric,Value
+Query Count,300
+Successful Queries,300
+Failed Queries,0
+Top-K,5
+recall_at_1,0.642167
+recall_at_3,0.749444
+recall_at_5,0.772889
+precision_at_1,0.673333
+precision_at_3,0.385000
+precision_at_5,0.375056
+mrr,0.721111
+ndcg_at_5,0.726230
+Duration (s),53.68

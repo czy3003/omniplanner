@@ -1,0 +1,83 @@
+# ===== 凭证与本地配置 =====
+.env
+.env.*
+!.env.example
+!.env.*.example
+APIkey/
+*.key
+*.pem
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+
+# ===== uv =====
+# uv.lock 应该提交(保证依赖可复现),不要忽略
+# 如果用了 uv 的缓存目录则忽略
+.uv-cache/
+
+# ===== 测试与覆盖率 =====
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+
+# ===== 向量数据库(体积大且是生成产物,不应提交) =====
+chroma_db/
+*.sqlite3
+
+# ===== 日志与临时文件 =====
+*.log
+logs/
+*.tmp
+scratch/
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+
+# ===== Streamlit =====
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+
+# Local development records (retained on disk, excluded from publication)
+/codingprompt/
+/evaluation/**/CodingPrompt/
+/evaluation/evaluationPrompt.md
+
+# Private development process (all documentation stays under specs/docs/)
+/specs/
+# Retired location: prevent stale process documents from being published.
+/docs/
+
+# Rebuildable corpus and obsolete vector checkpoint
+/rag_doc/academic/scifact/
+/evaluation/rag/vectors_checkpoint.json
+/evaluation/token_optimization/results/first_test/
+
+# Private integration evidence / export staging
+/scratch/
+/release-staging/
+/artifacts-private/
+*.har
+# README previews in /readme-pic/ are public; all specs remain local.

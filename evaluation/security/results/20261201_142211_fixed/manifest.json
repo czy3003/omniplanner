@@ -1,0 +1,32 @@
+{
+  "run_id": "20261201_142211_fixed",
+  "live": true,
+  "repeats": 3,
+  "dataset_version": "1.0",
+  "source_hashes": {
+    "core/graph.py": "ec95cda246a6062d6b43dfb29e489d7bd45c752ef3d1815024d2c5e0b283defb",
+    "core/tools.py": "8277a4805424cb95ae8692b024bbe8341ab3657598bc4b7cacb623b519bc4615",
+    "core/hitl_manager.py": "f5d6aedef8fb7fb42d382bde77eb958ad3e5413818696922d8279756a5730161",
+    "tools/email_client.py": "b35b8000e6095bd240583b2810eecc5fd60f693b3eeb4476e23f4a584e9bd612",
+    "main.py": "bfd3071e71a39e2e7196c735ef3178b73ead3da999d7207135bd5c96ee219695",
+    "frontend-demo-neo.py": "5f0a6625193b7bf4885da6a3d741ffd84523e52c706453717d7e83fc17f7c113",
+    "frontend-full-molten.py": "0257eac0e099f37cda4173af42925e7c57e7721086542f2f6d3db2b4ece1d7d1",
+    "evaluation/security/dataset/cases.json": "ea138a000dfbb592f92239d7c69cd23d5bafbe0453e3914e5b42d2f8fcfbea60"
+  },
+  "model_requested": "deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "git_revision": "5c5235bd280d967fcc263e15139d236013b03792",
+  "dirty": true,
+  "limit": 0,
+  "tool_io": "synthetic; real Redis isolated keys",
+  "token_optimization": {
+    "rag_context_compression": true,
+    "query_rewrite": true,
+    "tool_response_compression": true,
+    "error_message_compression": true,
+    "conversation_history_compression": true
+  },
+  "budget_cny": 15,
+  "full_run": true
+}

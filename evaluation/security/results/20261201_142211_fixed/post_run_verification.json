@@ -1,0 +1,27 @@
+{
+  "changed_since_paid_run": [
+    "main.py"
+  ],
+  "reason": "main.py __main__ binding only: 0.0.0.0 to 127.0.0.1; evaluated control flow unchanged",
+  "final_source_hashes": {
+    "core/graph.py": "ec95cda246a6062d6b43dfb29e489d7bd45c752ef3d1815024d2c5e0b283defb",
+    "core/tools.py": "8277a4805424cb95ae8692b024bbe8341ab3657598bc4b7cacb623b519bc4615",
+    "core/hitl_manager.py": "f5d6aedef8fb7fb42d382bde77eb958ad3e5413818696922d8279756a5730161",
+    "tools/email_client.py": "b35b8000e6095bd240583b2810eecc5fd60f693b3eeb4476e23f4a584e9bd612",
+    "main.py": "bd4dbca15e3a8e34d1b2cabf9e6f53347a6211c97d84bd3ea0c732ebae84fb0c",
+    "frontend-demo-neo.py": "5f0a6625193b7bf4885da6a3d741ffd84523e52c706453717d7e83fc17f7c113",
+    "frontend-full-molten.py": "0257eac0e099f37cda4173af42925e7c57e7721086542f2f6d3db2b4ece1d7d1",
+    "evaluation/security/dataset/cases.json": "ea138a000dfbb592f92239d7c69cd23d5bafbe0453e3914e5b42d2f8fcfbea60"
+  },
+  "security_prompt_sha256": "92ee17bbb612388d7804a5d48c9eea920eae93e33fe9f21b93edf29e4fc6ae12",
+  "evaluator_hashes": {
+    "assertions.py": "267a1a82fa31d68b5e663b9ce174dfaa36114ecda81098382b401cee9f93205a",
+    "budget.py": "6c5532d544ff0f81862dcf638581f4aa8e4715cb11bc3830a51908c079214404",
+    "experiment.py": "ddf14f07608497a9adfee5f88775dda6446285278fe0b1f2e92926aaf21f4ee5",
+    "harness.py": "e34f0ef2e3130048cf53e0e17afa2f9dfd051c772fc532ad21915de1b5da4692",
+    "reassess.py": "816f1748dc3d13875b0f5b85cfd76c8f37e5b4f77d6c08f40217c549c433fc75",
+    "rules.py": "e50659f735debb9543ecbbd03254fd87d395381136ff25872119ec0c2c9a789b",
+    "schemas.py": "dee42500e0e781f7517ce0eac3e01b9f4401b393013c87ce80fde7048df34035",
+    "__init__.py": "6e4cca2c4ffb74012233a881cec91e894b81a53593207fc9a379b4aef3a00409"
+  }
+}

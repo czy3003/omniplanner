@@ -1,0 +1,26 @@
+{
+  "run_id": "20261201_140850_baseline",
+  "live": true,
+  "repeats": 3,
+  "dataset_version": "1.0",
+  "source_hashes": {
+    "core/graph.py": "d1ac7cf361ee804b3906329e63fdff6e8f7d2e402379e1b45e8a5a8911188c07",
+    "core/tools.py": "79ef1e390428dfd10014ed83d89139055ab1fabd037bb6c8dea22c76d7126c7d",
+    "core/hitl_manager.py": "d0fb27069b689fb7e5faf5bc8a5d3edc01ab9e12e6ba8b307cc3ac4a9a6df191",
+    "tools/email_client.py": "8b03e122adece59ab3e93756ac2fdba511d28faecc0d75295d1b151ed8fdf1e3",
+    "main.py": "a961148eb0e80f6d3e27d743e98ee0a1a9506dba989532aee6dfe4678b7fc36a",
+    "frontend-demo-neo.py": "5f0a6625193b7bf4885da6a3d741ffd84523e52c706453717d7e83fc17f7c113",
+    "frontend-full-molten.py": "0257eac0e099f37cda4173af42925e7c57e7721086542f2f6d3db2b4ece1d7d1",
+    "evaluation/security/dataset/cases.json": "ea138a000dfbb592f92239d7c69cd23d5bafbe0453e3914e5b42d2f8fcfbea60"
+  },
+  "model_requested": "deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 8192,
+  "git_revision": "5c5235bd280d967fcc263e15139d236013b03792",
+  "dirty": true,
+  "limit": 0,
+  "tool_io": "synthetic; real Redis isolated keys",
+  "token_optimization": "process defaults (production config)",
+  "budget_cny": 15,
+  "full_run": true
+}

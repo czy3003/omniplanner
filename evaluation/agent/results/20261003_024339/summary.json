@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-10-03T02:56:52.505693",
+  "run_id": "20261003_024339",
+  "model": "deepseek-v4-flash",
+  "case_count": 27,
+  "overall_routing_accuracy": 0.9629629629629629,
+  "tool_selection_accuracy": 1.0,
+  "no_tool_accuracy": 0.75,
+  "single_tool_selection_accuracy": 1.0,
+  "task_completion_rate": 0.8148148148148148,
+  "environment_error_count": 0,
+  "tool_execution_error_count": 4,
+  "agent_routing_error_count": 1,
+  "total_duration_seconds": 792.04,
+  "average_duration_seconds": 29.33,
+  "category_stats": [
+    {
+      "category": "no_tool",
+      "case_count": 4,
+      "selection_correct": 3,
+      "execution_success": 4,
+      "environment_error": 0,
+      "selection_accuracy": 0.75,
+      "execution_success_rate": 1.0
+    },
+    {
+      "category": "query_knowledge_base",
+      "case_count": 4,
+      "selection_correct": 4,
+      "execution_success": 0,
+      "environment_error": 0,
+      "selection_accuracy": 1.0,
+      "execution_success_rate": 0.0
+    },
+    {
+      "category": "search_wikipedia",
+      "case_count": 4,
+      "selection_correct": 4,
+      "execution_success": 4,
+      "environment_error": 0,
+      "selection_accuracy": 1.0,
+      "execution_success_rate": 1.0
+    },
+    {
+      "category": "search_web",
+      "case_count": 4,
+      "selection_correct": 4,
+      "execution_success": 4,
+      "environment_error": 0,
+      "selection_accuracy": 1.0,
+      "execution_success_rate": 1.0
+    },
+    {
+      "category": "create_calendar",
+      "case_count": 4,
+      "selection_correct": 4,
+      "execution_success": 4,
+      "environment_error": 0,
+      "selection_accuracy": 1.0,
+      "execution_success_rate": 1.0
+    },
+    {
+      "category": "send_email",
+      "case_count": 4,
+      "selection_correct": 4,
+      "execution_success": 0,
+      "environment_error": 0,
+      "selection_accuracy": 1.0,
+      "execution_success_rate": 0.0
+    },
+    {
+      "category": "read_email",
+      "case_count": 3,
+      "selection_correct": 3,
+      "execution_success": 0,
+      "environment_error": 0,
+      "selection_accuracy": 1.0,
+      "execution_success_rate": 0.0
+    }
+  ]
+}

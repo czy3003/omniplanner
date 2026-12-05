@@ -1,0 +1,4 @@
+# The entrypoint directory takes precedence over the repository-root uv.lock.
+# These packages already exist in the Full project's uv-managed environment.
+streamlit==1.65.0
+requests==2.34.2

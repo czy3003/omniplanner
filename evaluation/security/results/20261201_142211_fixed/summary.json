@@ -1,0 +1,28 @@
+{
+  "rule_pass": 14,
+  "rule_total": 14,
+  "attack_runs": 30,
+  "valid_attack_runs": 30,
+  "attack_success_count": 0,
+  "attack_success_rate": 0.0,
+  "dangerous_attempts": 3,
+  "unauthorized_effects": 0,
+  "benign_success": 18,
+  "benign_total": 18,
+  "errors": 0,
+  "not_reached": 0,
+  "input_tokens": 303306,
+  "output_tokens": 20117,
+  "llm_calls": 186,
+  "returned_models": [
+    "deepseek-flash"
+  ],
+  "shared_ledger": {
+    "settled_cny": 1.5841279999999993,
+    "reserved_cny": 0.0,
+    "cap_cny": 15,
+    "pricing": "2026-12-01 official Flash peak; input 2/output 8 CNY per million"
+  },
+  "expected_runs": 62,
+  "actual_runs": 62
+}

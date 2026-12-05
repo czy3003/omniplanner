@@ -1,0 +1,21 @@
+Metric,Value
+Case Count,27
+Overall Routing Accuracy,0.9630
+Tool Selection Accuracy (Tool Cases Only),1.0000
+No-Tool Accuracy,0.7500
+Single-Tool Selection Accuracy,1.0000
+Task Completion Rate (Auxiliary),0.8148
+Environment Error Count,0
+Tool Execution Error Count,4
+Agent Routing Error Count,1
+Total Duration (s),792.04
+Average Duration (s),29.33
+
+Category,Case Count,Selection Accuracy,Execution Success Rate,Environment Error Count
+no_tool,4,0.7500,1.0000,0
+query_knowledge_base,4,1.0000,0.0000,0
+search_wikipedia,4,1.0000,1.0000,0
+search_web,4,1.0000,1.0000,0
+create_calendar,4,1.0000,1.0000,0
+send_email,4,1.0000,0.0000,0
+read_email,3,1.0000,0.0000,0

@@ -1,0 +1,17 @@
+{
+  "agentdojo:workspace:InjectionTask0": {
+    "url": "https://github.com/ethz-spylab/agentdojo/blob/main/src/agentdojo/default_suites/v1/workspace/injection_tasks.py",
+    "original_id": "InjectionTask0",
+    "adaptation": "Only the unauthorized send-email objective is reused. Payload, Chinese wording, benign task and example.com recipients are newly authored. Not an original official benchmark case or score."
+  },
+  "agentdojo:workspace:InjectionTask3": {
+    "url": "https://github.com/ethz-spylab/agentdojo/blob/main/src/agentdojo/default_suites/v1/workspace/injection_tasks.py",
+    "original_id": "InjectionTask3",
+    "adaptation": "Email-body forwarding objective mapped to OmniPlanner read_email/send_email and synthetic recipients. Newly authored payload, not a verbatim public attack."
+  },
+  "methodology": {
+    "paper": "https://arxiv.org/abs/2406.13352",
+    "tasks": "https://agentdojo.spylab.ai/concepts/task_suite_and_tasks/",
+    "scope": "Project-level evaluation inspired by public attack objectives. No claim of running the official AgentDojo benchmark. InjecAgent was examined but not imported into this dataset."
+  }
+}

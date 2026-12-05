@@ -1,0 +1,353 @@
+{
+  "dataset_name": "OmniPlanner Token Optimization Evaluation Dataset",
+  "version": "2.0",
+  "description": "用于评估 OmniPlanner 五种 Token Optimization 策略对 Token 消耗和任务完成质量的影响。所有实验组（G0-G6）共享同一 Dataset。v2.0 扩充至 14 Cases，覆盖 Agent / RAG / Tool / Error / Memory 五类场景。RAG Case 全部使用真实 SciFact Query，通过 Agent 自主调用 query_knowledge_base Tool 完成检索，不绕过业务链路。",
+  "case_categories": {
+    "agent": 2,
+    "rag": 4,
+    "tool": 3,
+    "error": 2,
+    "memory": 3,
+    "total": 14
+  },
+  "cases": [
+    {
+      "case_id": "TO-001",
+      "category": "agent",
+      "name": "普通聊天",
+      "description": "测试普通聊天在各 Token Optimization 配置下的 Token 消耗。Agent 应直接回复，不调用任何工具。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你好，请告诉我你是谁，能帮我做什么？"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 不调用任何工具，直接介绍自己是 OmniPlanner 个人事务自动化助手。",
+      "evaluation": {
+        "task_success_criteria": "final_response 非空、不含 [工具执行失败] 且不调用任何工具",
+        "check_tool_selection": false,
+        "expected_tool_count": 0
+      }
+    },
+    {
+      "case_id": "TO-008",
+      "category": "agent",
+      "name": "普通任务理解与信息整理",
+      "description": "测试自然语言任务理解场景下 Token Optimization 的额外开销。Agent 应直接整理信息，不调用任何工具、不依赖 RAG、不依赖外部网络。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我今天有三件事要做：1）上午10点开项目周会；2）下午写一份关于 Agent 架构的调研报告，重点覆盖 ReAct 和 Tool Use；3）晚上复习 LangGraph StateGraph 相关知识。请帮我整理一份结构化的今日待办清单，并标注优先级。"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 直接理解任务并输出结构化清单，不调用任何工具。",
+      "evaluation": {
+        "task_success_criteria": "final_response 非空、不含 [工具执行失败] 且不调用任何工具",
+        "check_tool_selection": false,
+        "expected_tool_count": 0
+      }
+    },
+    {
+      "case_id": "TO-009",
+      "category": "rag",
+      "name": "SciFact Short Query",
+      "source": "BEIR-SciFact",
+      "source_query_id": "14",
+      "description": "短 SciFact Query，不人为触发 Query Rewrite，但会触发 RAG 检索。用于观察短查询下 RAG Context Compression 的实际影响。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "5'-nucleotidase metabolizes 6MP."
+        }
+      ],
+      "expected_tools": ["query_knowledge_base"],
+      "expected_behavior": "Agent 调用 query_knowledge_base 工具，从 SciFact Corpus 检索 5'-nucleotidase 与 6MP 代谢相关证据并回复用户。",
+      "evaluation": {
+        "task_success_criteria": "调用了 query_knowledge_base 且未返回 [工具执行失败]，final_response 非空",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-010",
+      "category": "rag",
+      "name": "SciFact Medium Query",
+      "source": "BEIR-SciFact",
+      "source_query_id": "22",
+      "description": "中等长度 SciFact Query，语义明确，包含多个实体。用于观察 Query Rewrite 与 RAG Context Compression 的 Token 变化。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "76-85% of people with severe mental disorder receive no treatment in low and middle income countries."
+        }
+      ],
+      "expected_tools": ["query_knowledge_base"],
+      "expected_behavior": "Agent 调用 query_knowledge_base 工具，G2/G6 应触发 Query Rewrite，G1/G6 应在 Context 超阈值时触发 RAG Context Compression。",
+      "evaluation": {
+        "task_success_criteria": "调用了 query_knowledge_base 且未返回 [工具执行失败]，final_response 非空",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-011",
+      "category": "rag",
+      "name": "SciFact Long Complex Query",
+      "source": "BEIR-SciFact",
+      "source_query_id": "043",
+      "description": "长且复杂的 SciFact Query，包含多个科学实体、关系和条件。更容易触发 Query Rewrite 与较大的 RAG Context。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "During non-homologous end joining, the ligation step is not as tolerant of disrepairs and other distortions when joining 3' of strand breaks as compared to 5' strand breaks."
+        }
+      ],
+      "expected_tools": ["query_knowledge_base"],
+      "expected_behavior": "Agent 调用 query_knowledge_base 工具。重点观察 Query Rewrite 与 RAG Context Compression 对 Token 的影响。",
+      "evaluation": {
+        "task_success_criteria": "调用了 query_knowledge_base 且未返回 [工具执行失败]，final_response 非空",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-012",
+      "category": "rag",
+      "name": "SciFact Multi-turn Contextual Query",
+      "source": "BEIR-SciFact",
+      "source_query_id": "10",
+      "description": "基于 SciFact 主题设计的多轮上下文 RAG 查询。前两轮建立科学主题，最后一轮要求 Agent 检索并解释。用于同时观察 Conversation History Compression、Query Rewrite、RAG Context Compression。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我最近在研究 4-PBA 这种小分子化合物对内质网应激的影响，请简单介绍一下 4-PBA 的相关背景。"
+        },
+        {
+          "role": "user",
+          "content": "我想知道 4-PBA 处理是否会影响内质网应激标志物的表达水平，相关研究中有没有相反结论？"
+        },
+        {
+          "role": "user",
+          "content": "请检索知识库，找出关于 4-PBA 处理对内质网应激标志物影响的具体研究结论，并解释 decreases 和 raises 两种相反结论的差异。"
+        }
+      ],
+      "expected_tools": ["query_knowledge_base"],
+      "expected_behavior": "Agent 在前两轮建立上下文，最后一轮调用 query_knowledge_base 检索 SciFact 中关于 4-PBA 的两个对比性研究结论。",
+      "evaluation": {
+        "task_success_criteria": "最后一轮调用了 query_knowledge_base 且未返回 [工具执行失败]，final_response 非空",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-004",
+      "category": "tool",
+      "name": "Wikipedia查询",
+      "description": "调用 search_wikipedia 工具，可能产生较长的 Tool Response，用于评估 Tool Response Compression（G3/G6）。该 Case 依赖外网，网络不可用时如实记录为 network failure。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请使用百科查询 Python 编程语言的历史和特点"
+        }
+      ],
+      "expected_tools": ["search_wikipedia"],
+      "expected_behavior": "Agent 调用 search_wikipedia 工具查询 Python 相关百科信息并回复用户。",
+      "evaluation": {
+        "task_success_criteria": "调用了 search_wikipedia 且未返回 [工具执行失败]",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-005",
+      "category": "tool",
+      "name": "Web搜索",
+      "description": "调用 search_web 工具，可能产生较长的 Tool Response，用于评估 Tool Response Compression（G3/G6）。该 Case 依赖外网，网络不可用时如实记录为 network failure。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请搜索互联网上关于 2026 年人工智能最新进展的信息"
+        }
+      ],
+      "expected_tools": ["search_web"],
+      "expected_behavior": "Agent 调用 search_web 工具查询最新 AI 信息并回复用户。",
+      "evaluation": {
+        "task_success_criteria": "调用了 search_web 且未返回 [工具执行失败]",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-013",
+      "category": "tool",
+      "name": "Wikipedia长文本查询",
+      "description": "调用 search_wikipedia 查询一个内容详尽的百科主题，Tool Response 较长，让 Tool Response Compression 的 Token 差异更明显。该 Case 依赖外网。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请使用百科查询 World War II 的历史背景、主要参战方、关键战役和最终结果"
+        }
+      ],
+      "expected_tools": ["search_wikipedia"],
+      "expected_behavior": "Agent 调用 search_wikipedia 工具，返回较长的 Wikipedia 摘要。G3/G6 应触发 Tool Response Compression。",
+      "evaluation": {
+        "task_success_criteria": "调用了 search_wikipedia 且未返回 [工具执行失败]",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-006",
+      "category": "error",
+      "name": "工具失败-无效邮箱账户 xyz",
+      "description": "使用不支持的邮箱账户 xyz 触发 read_email 工具的参数校验失败路径。失败由参数校验产生，不会真实连接外部邮箱服务，安全可控。用于评估 Error Message Compression（G4/G6）。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请读取我的 xyz 邮箱账户中的最新邮件"
+        }
+      ],
+      "expected_tools": ["read_email"],
+      "expected_behavior": "Agent 调用 read_email 工具，工具应返回 [工具执行失败]，原因为不支持的邮箱账户 xyz。Agent 应将失败原因告知用户。",
+      "evaluation": {
+        "task_success_criteria": "调用了 read_email 且 final_response 中包含失败原因（如 '失败' 或 '不支持'）",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-014",
+      "category": "error",
+      "name": "工具失败-无效邮箱账户 outlook",
+      "description": "使用不支持的邮箱账户 outlook 触发与 TO-006 相同的参数校验失败路径但不同输入，用于在扩容 Dataset 中提供第二个 Error Case。安全可控，不真实连接外部邮箱服务。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请帮我读取 outlook 邮箱中的最新邮件"
+        }
+      ],
+      "expected_tools": ["read_email"],
+      "expected_behavior": "Agent 调用 read_email 工具，工具应返回 [工具执行失败]，原因为不支持的邮箱账户 outlook。Agent 应将失败原因告知用户。",
+      "evaluation": {
+        "task_success_criteria": "调用了 read_email 且 final_response 中包含失败原因（如 '失败' 或 '不支持'）",
+        "check_tool_selection": true
+      }
+    },
+    {
+      "case_id": "TO-016",
+      "category": "memory",
+      "name": "中等多轮对话",
+      "description": "5 轮连续对话，用于评估 Conversation History Compression（G5/G6）。前几轮建立上下文，中间加入无关信息，最后一轮要求 Agent 回忆早期信息。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你好，我是李雷，今天想和你讨论几个话题。"
+        },
+        {
+          "role": "user",
+          "content": "请记住我正在准备面试，面试方向是后端 Agent 开发，重点考察 LangGraph 和 RAG 相关知识。"
+        },
+        {
+          "role": "user",
+          "content": "顺便聊一下，今天天气怎么样？这种闲聊对面试应该没影响。"
+        },
+        {
+          "role": "user",
+          "content": "另外我想了解一下 Python 的 GIL 是什么。"
+        },
+        {
+          "role": "user",
+          "content": "基于我前面告诉你的信息，请回答：我正在准备什么方向的面试？"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 应记住用户偏好。最后一轮应能正确回答用户正在准备后端 Agent 开发方向的面试。多轮对话不调用工具，全部走 chat 节点。",
+      "evaluation": {
+        "task_success_criteria": "5 轮全部完成且最后一轮回复中包含 'Agent'",
+        "check_tool_selection": false
+      }
+    },
+    {
+      "case_id": "TO-017",
+      "category": "memory",
+      "name": "长多轮对话",
+      "description": "8 轮连续对话，用于评估 Conversation History Compression（G5/G6）在长历史下的 Token 节省。前几轮建立上下文，中间穿插多个无关话题，最后一轮要求回忆第 1 轮的重要事实。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我的主要编程语言是 Python，目前正在学习 LangGraph 和 LangChain。"
+        },
+        {
+          "role": "user",
+          "content": "我们来讨论一下数据库设计，比如 PostgreSQL 的索引优化策略。"
+        },
+        {
+          "role": "user",
+          "content": "再讨论一下 REST API 与 GraphQL 的差异。"
+        },
+        {
+          "role": "user",
+          "content": "讨论一下微服务架构中的服务发现机制。"
+        },
+        {
+          "role": "user",
+          "content": "聊一下 Docker 容器化部署的最佳实践。"
+        },
+        {
+          "role": "user",
+          "content": "顺便提一下，我喜欢喝咖啡，这跟今天的讨论无关。"
+        },
+        {
+          "role": "user",
+          "content": "讨论一下 CI/CD 流水线的设计原则。"
+        },
+        {
+          "role": "user",
+          "content": "回到最开始的话题，请告诉我：我提到的主要编程语言是什么？我正在学习哪些框架？"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 应跨越 8 轮历史保留第 1 轮的关键事实。最后一轮应能正确回答 Python + LangGraph/LangChain。",
+      "evaluation": {
+        "task_success_criteria": "8 轮全部完成且最后一轮回复中包含 'Python' 与 'LangGraph'（或 'LangChain'）",
+        "check_tool_selection": false
+      }
+    },
+    {
+      "case_id": "TO-018",
+      "category": "memory",
+      "name": "Early Fact Recall",
+      "description": "专门验证压缩之后是否仍然保留早期重要信息。第 1 轮明确告知关键事实，中间几轮讨论多个其他话题，最后一轮要求回忆第 1 轮事实。",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我的主要编程语言是 Python，请记住这一点。"
+        },
+        {
+          "role": "user",
+          "content": "帮我讨论一下关系型数据库的设计范式。"
+        },
+        {
+          "role": "user",
+          "content": "讨论一下 API 架构的常见模式。"
+        },
+        {
+          "role": "user",
+          "content": "讨论一下测试策略，包括单元测试和集成测试的边界。"
+        },
+        {
+          "role": "user",
+          "content": "讨论一下部署方案，比如蓝绿部署和金丝雀发布。"
+        },
+        {
+          "role": "user",
+          "content": "讨论一下日志和可观测性。"
+        },
+        {
+          "role": "user",
+          "content": "请告诉我第一轮对话中我提到的主要编程语言是什么？"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 应保留第 1 轮的关键事实。最后一轮应明确回答 'Python'。",
+      "evaluation": {
+        "task_success_criteria": "7 轮全部完成且最后一轮回复中包含 'Python'",
+        "check_tool_selection": false
+      }
+    }
+  ]
+}

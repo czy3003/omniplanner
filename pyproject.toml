@@ -1,0 +1,54 @@
+[project]
+name = "omniplanner"
+version = "0.1.0"
+description = "Personal multi-source schedule, knowledge base and task-flow automation Agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.5.9",
+    "dashscope>=1.26.7",
+    "datasets>=5.0.0",
+    "ddgs>=9.16.0",
+    "fastapi>=0.141.1",
+    "httpx>=0.28.1",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.4.9",
+    "langchain-deepseek>=1.1.0",
+    "langchain-text-splitters>=1.1.2",
+    "langgraph>=1.2.9",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.2",
+    "redis>=8.1.0",
+    "requests>=2.34.2",
+    "streamlit>=1.65.0",
+    "tiktoken>=0.13.0",
+    "uvicorn>=0.52.3",
+    "wikipedia>=1.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.11.0",
+]
+[tool.ruff]
+extend-exclude = [".uv-cache", "scratch", "codingprompt", "**/CodingPrompt"]
+line-length = 88
+preview = true            # 启用预览模式，可以使用一些较新但尚未稳定的规则和功能
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# E: pycodestyle 风格检查（缩进、空格等）
+# F: pyflakes 检查（未使用的导入、未定义的变量等）
+# I: isort 导入排序检查
+# UP: pyupgrade 帮助升级到新版本 Python 语法
+# B: flake8-bugbear 查找常见 bug 和设计问题
+# SIM: flake8-simplify 查找可以简化的代码
+
+[tool.ruff.format]
+quote-style = "double"    # 字符串统一使用双引号
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evaluation/rag/experiment_scripts"]
+norecursedirs = [".git", ".venv", ".uv-cache", "scratch", "codingprompt", "chroma_db"]

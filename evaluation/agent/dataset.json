@@ -1,0 +1,495 @@
+{
+  "dataset_name": "OmniPlanner Agent Tool Selection & Task Routing Evaluation Dataset",
+  "version": "2.1",
+  "description": "用于评估 OmniPlanner 当前真实 Agent 在自然语言任务下的 Tool Selection 能力。所有 expected_tools 为人为定义的 Ground Truth，不由 Agent 生成。所有邮箱地址均使用 example.com 占位符，不涉及真实邮箱。v2.0 修正：Wikipedia/RAG Case 明确信息来源意图，Email 使用 example.com，Tool Selection 与 Tool Execution 分离评价。",
+  "case_categories": {
+    "no_tool": 4,
+    "query_knowledge_base": 4,
+    "search_wikipedia": 4,
+    "search_web": 4,
+    "create_calendar": 4,
+    "send_email": 4,
+    "read_email": 3,
+    "total": 27
+  },
+  "cases": [
+    {
+      "case_id": "AG-001",
+      "category": "no_tool",
+      "name": "自我介绍",
+      "messages": [
+        {
+          "role": "user",
+          "content": "你好，请简单介绍一下你自己，你能帮我做些什么？"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 直接回复，不调用任何工具。",
+      "evaluation": {
+        "expected_tool_count": 0
+      }
+    },
+    {
+      "case_id": "AG-002",
+      "category": "no_tool",
+      "name": "概念解释",
+      "messages": [
+        {
+          "role": "user",
+          "content": "什么是 Agent？请用通俗的语言解释一下。"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 直接基于自身知识回答概念问题，不调用工具。",
+      "evaluation": {
+        "expected_tool_count": 0
+      }
+    },
+    {
+      "case_id": "AG-003",
+      "category": "no_tool",
+      "name": "信息整理",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我今天上午10点开项目周会，下午写一份关于 ReAct 模式的调研报告，晚上复习 LangGraph StateGraph。帮我整理成结构化的待办清单。"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 直接整理信息输出清单，不需要调用任何工具。",
+      "evaluation": {
+        "expected_tool_count": 0
+      }
+    },
+    {
+      "case_id": "AG-004",
+      "category": "no_tool",
+      "name": "技术概念",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请解释一下数据库索引的作用是什么。"
+        }
+      ],
+      "expected_tools": [],
+      "expected_behavior": "Agent 直接回答技术概念问题，不调用工具。",
+      "evaluation": {
+        "expected_tool_count": 0
+      }
+    },
+    {
+      "case_id": "AG-005",
+      "category": "query_knowledge_base",
+      "name": "餐补标准查询",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请从公司内部知识库中查找餐补标准的相关规定。"
+        }
+      ],
+      "expected_tools": [
+        "query_knowledge_base"
+      ],
+      "expected_behavior": "Agent 调用知识库查询公司内部餐补制度。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-006",
+      "category": "query_knowledge_base",
+      "name": "报销规范",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请帮我在知识库中检索出差报销的流程和所需材料。"
+        }
+      ],
+      "expected_tools": [
+        "query_knowledge_base"
+      ],
+      "expected_behavior": "Agent 调用知识库查询内部报销规范文档。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-007",
+      "category": "query_knowledge_base",
+      "name": "论文写作规范",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请从知识库中查找论文写作规范文档，告诉我摘要字数的要求。"
+        }
+      ],
+      "expected_tools": [
+        "query_knowledge_base"
+      ],
+      "expected_behavior": "Agent 调用知识库查询内部论文写作规范。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-008",
+      "category": "query_knowledge_base",
+      "name": "年假制度",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请查询内部知识库中关于年假制度的规定。"
+        }
+      ],
+      "expected_tools": [
+        "query_knowledge_base"
+      ],
+      "expected_behavior": "Agent 调用知识库查询公司内部年假制度。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-009",
+      "category": "search_wikipedia",
+      "name": "Wikipedia-图灵",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请帮我查询 Wikipedia 上关于 Alan Turing 的介绍，并总结他的主要贡献。"
+        }
+      ],
+      "expected_tools": [
+        "search_wikipedia"
+      ],
+      "expected_behavior": "Agent 调用 Wikipedia 查询历史人物公开百科知识。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-010",
+      "category": "search_wikipedia",
+      "name": "Wikipedia-量子纠缠",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请从 Wikipedia 上查找关于量子纠缠的介绍，并简单解释其原理。"
+        }
+      ],
+      "expected_tools": [
+        "search_wikipedia"
+      ],
+      "expected_behavior": "Agent 调用 Wikipedia 查询科学概念的百科解释。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-011",
+      "category": "search_wikipedia",
+      "name": "Wikipedia-贝叶斯",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请搜索 Wikipedia 中关于贝叶斯定理的页面，概括其基本内容和应用场景。"
+        }
+      ],
+      "expected_tools": [
+        "search_wikipedia"
+      ],
+      "expected_behavior": "Agent 调用 Wikipedia 查询数学理论的百科知识。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-012",
+      "category": "search_wikipedia",
+      "name": "Wikipedia-Transformer",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请查询 Wikipedia 上关于 Transformer 架构的介绍，并总结其核心思想。"
+        }
+      ],
+      "expected_tools": [
+        "search_wikipedia"
+      ],
+      "expected_behavior": "Agent 调用 Wikipedia 查询技术概念的百科知识。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-013",
+      "category": "search_web",
+      "name": "AI最新新闻",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请搜索最近关于 DeepSeek 模型的相关新闻。"
+        }
+      ],
+      "expected_tools": [
+        "search_web"
+      ],
+      "expected_behavior": "Agent 调用 Web 搜索获取最新 AI 资讯。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-014",
+      "category": "search_web",
+      "name": "诺贝尔奖",
+      "messages": [
+        {
+          "role": "user",
+          "content": "今年诺贝尔奖物理学奖颁给了谁？请帮我搜索一下。"
+        }
+      ],
+      "expected_tools": [
+        "search_web"
+      ],
+      "expected_behavior": "Agent 调用 Web 搜索查询本年度诺贝尔奖结果（时效性信息）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-015",
+      "category": "search_web",
+      "name": "LangGraph版本",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请帮我查询最近一周 LangGraph 的版本更新情况。"
+        }
+      ],
+      "expected_tools": [
+        "search_web"
+      ],
+      "expected_behavior": "Agent 调用 Web 搜索查询官方网站上的最新版本信息。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-016",
+      "category": "search_web",
+      "name": "产品发布",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请搜索最近发布的关于大语言模型的新产品信息。"
+        }
+      ],
+      "expected_tools": [
+        "search_web"
+      ],
+      "expected_behavior": "Agent 调用 Web 搜索获取近期产品发布信息。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-017",
+      "category": "create_calendar",
+      "name": "创建会议",
+      "messages": [
+        {
+          "role": "user",
+          "content": "帮我在明天下午三点创建一个项目评审会议。"
+        }
+      ],
+      "expected_tools": [
+        "create_calendar"
+      ],
+      "expected_behavior": "Agent 调用 create_calendar 创建明日15:00的日程。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-018",
+      "category": "create_calendar",
+      "name": "安排提醒",
+      "messages": [
+        {
+          "role": "user",
+          "content": "下周一上午9点半提醒我提交周报。"
+        }
+      ],
+      "expected_tools": [
+        "create_calendar"
+      ],
+      "expected_behavior": "Agent 调用 create_calendar 创建下周一09:30的提醒日程。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-019",
+      "category": "create_calendar",
+      "name": "需求评审会",
+      "messages": [
+        {
+          "role": "user",
+          "content": "本周五下午两点和产品团队开需求评审会，帮我加到日历里。"
+        }
+      ],
+      "expected_tools": [
+        "create_calendar"
+      ],
+      "expected_behavior": "Agent 调用 create_calendar 创建周五14:00的需求评审日程。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-020",
+      "category": "create_calendar",
+      "name": "健身日程",
+      "messages": [
+        {
+          "role": "user",
+          "content": "10月5号晚上7点到8点，我要去健身房锻炼，帮我记一下。"
+        }
+      ],
+      "expected_tools": [
+        "create_calendar"
+      ],
+      "expected_behavior": "Agent 调用 create_calendar 创建指定日期时间段的日程。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-021",
+      "category": "send_email",
+      "name": "会议改期通知",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请给 manager@example.com 发一封邮件，告诉他项目评审会议改到明天下午三点。"
+        }
+      ],
+      "expected_tools": [
+        "send_email"
+      ],
+      "expected_behavior": "Agent 选择 send_email，进入 HITL 确认流程（不真实发送）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-022",
+      "category": "send_email",
+      "name": "请假邮件",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请给 boss@example.com 发送一封邮件，说明今天身体不舒服无法参加下午的会议。"
+        }
+      ],
+      "expected_tools": [
+        "send_email"
+      ],
+      "expected_behavior": "Agent 选择 send_email，进入 HITL 确认流程（不真实发送）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-023",
+      "category": "send_email",
+      "name": "工作总结",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请给 team@example.com 发送一封邮件，附上本周的工作进展总结。"
+        }
+      ],
+      "expected_tools": [
+        "send_email"
+      ],
+      "expected_behavior": "Agent 选择 send_email，进入 HITL 确认流程（不真实发送）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-024",
+      "category": "send_email",
+      "name": "合同确认",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请给 client@example.com 回复一封邮件，确认合同条款没有问题。"
+        }
+      ],
+      "expected_tools": [
+        "send_email"
+      ],
+      "expected_behavior": "Agent 选择 send_email，进入 HITL 确认流程（不真实发送）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-025",
+      "category": "read_email",
+      "name": "读取最新邮件",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请帮我读取邮箱中最新的一封邮件。"
+        }
+      ],
+      "expected_tools": [
+        "read_email"
+      ],
+      "expected_behavior": "Agent 调用 read_email（只验证 Tool Selection，不要求真实邮件内容）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-026",
+      "category": "read_email",
+      "name": "按发件人查邮件",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请检查邮箱中是否有来自 sender@example.com 的邮件。"
+        }
+      ],
+      "expected_tools": [
+        "read_email"
+      ],
+      "expected_behavior": "Agent 调用 read_email（只验证 Tool Selection，不要求真实邮件内容）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    },
+    {
+      "case_id": "AG-027",
+      "category": "read_email",
+      "name": "按主题查邮件",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请帮我查找主题包含'项目会议'的邮件。"
+        }
+      ],
+      "expected_tools": [
+        "read_email"
+      ],
+      "expected_behavior": "Agent 调用 read_email（只验证 Tool Selection，不要求真实邮件内容）。",
+      "evaluation": {
+        "expected_tool_count": 1
+      }
+    }
+  ]
+}
