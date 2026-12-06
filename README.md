@@ -1,6 +1,6 @@
 # OmniPlanner
 
-**在线 Demo：待部署 · [本地体验](#demo-neo-sandbox) · [完整工作台](#本地运行-full)**
+**[在线 Demo：已部署](https://omniplanner-demo.streamlit.app/) · [本地体验](#demo-neo-sandbox) · [完整工作台](#本地运行-full)**
 <!-- 部署后在此填写 Neo 在线 Demo URL；初版 Demo 仅保留源码。 -->
 
 OmniPlanner 是基于 LangChain 与 LangGraph 的个人任务自动化 Agent，围绕显式 StateGraph 编排实现按需 RAG（文档切片、Embedding、增量入库与 Top-K 检索）、Redis 持久化的邮件审批恢复，以及可配置的 Token 优化策略。项目提供用于在线功能展示的 Neo Sandbox 和本地真实执行的 Full 工作台，并通过路由、检索、Token 与安全四类实验记录可复现的配置、量化指标和修复证据；在线 Demo 链接将在部署后补充。
